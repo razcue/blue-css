@@ -4,4 +4,5 @@
 
 | Work | Status | Progress | Next |
 |---|---|---|---|
-| [change 001-ci](changes/001-ci) — Continuous integration | in-progress | 3/4 | T4 first pull request run on GitHub is green, then merge the spec |
+| [change 001-ci](changes/001-ci) — Continuous integration | done | 4/4 | — |
+| [change 002-package](changes/002-package) — One npm package: @razcue/blue-css | draft | 0/2 | T1 (cap.R1.S1) test: … |

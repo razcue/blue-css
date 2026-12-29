@@ -1,6 +1,7 @@
 ---
 id: 001-ci
-status: in-progress
+status: done
+merged: 2026-12-29
 ---
 
 # Continuous integration
