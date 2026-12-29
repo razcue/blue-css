@@ -317,7 +317,8 @@ the one-time setup, custom domains and troubleshooting, see
 ## Development
 
 ```bash
-pnpm install
+pnpm install   # Node 22.22.3+ or 24.15+
+pnpm exec playwright install chromium   # once, for the browser tests and verify
 pnpm test      # engine, CLI, Vite (real builds) and Nuxt (end-to-end build) tests
 pnpm build     # packages/core/dist/blue.css (+ .min.css)
 pnpm verify    # screenshots every example with full vs. shaken CSS; must be pixel-identical

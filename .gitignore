@@ -7,3 +7,5 @@ examples/*.shaken.css
 .output/
 .nuxt/
 .data/
+.knowledge/local/
+.agent-kit/

@@ -10,18 +10,12 @@ import { build as viteBuild } from 'vite'
 import { buildCss, core } from '@blue-css/engine'
 import blue from '@blue-css/vite'
 import { loadChromium, runDoctor, serveDirectory } from '../../cli/src/doctor.js'
+import { browserSkip } from '../../cli/test/browser.js'
 import reka from '../manifest.js'
 
 const here = (p) => fileURLToPath(new URL(p, import.meta.url))
 const tmp = await mkdtemp(join(tmpdir(), 'blue-reka-'))
 after(() => rm(tmp, { recursive: true, force: true }))
-
-let hasBrowser = true
-try {
-  loadChromium()
-} catch {
-  hasBrowser = false
-}
 
 async function buildApp(root, name) {
   const outDir = join(tmp, name)
@@ -55,7 +49,7 @@ describe('tree-shaking reka-ui apps', { timeout: 120_000 }, () => {
   })
 })
 
-describe('playground', { timeout: 300_000, skip: !hasBrowser && 'Playwright is not installed' }, () => {
+describe('playground', { timeout: 300_000, skip: browserSkip() }, () => {
   let outDir
   let server
   let browser
