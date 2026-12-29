@@ -1,0 +1,24 @@
+{
+  "$schema": "https://github.com/razcue/agent-kit#agent-kit-json",
+  "version": 1,
+  "name": "blue-css",
+  "kind": "existing",
+  "apps": [],
+  "technicalLevel": "technical",
+  "language": "en",
+  "methodology": "sdd",
+  "commitConvention": "conventional",
+  "gitFlow": "read-only",
+  "mainBranch": "master",
+  "testIgnore": [],
+  "stack": "none",
+  "qa": {
+    "checklist": true,
+    "testData": false,
+    "testPrefix": "TEST_",
+    "testDataDir": "supabase/test-data",
+    "forbiddenHosts": [],
+    "devUrl": "http://localhost:3000"
+  },
+  "kitVersion": "0.19.0"
+}

@@ -1,4 +1,5 @@
-// Visual verification of tree-shaking.
+// @summary: Visual verification of tree-shaking: full vs shaken CSS must render identically.
+// @usage: pnpm verify
 //
 // For every example page: build a stylesheet shaken against that page alone,
 // then screenshot the page with the full CSS and with the shaken CSS, in light

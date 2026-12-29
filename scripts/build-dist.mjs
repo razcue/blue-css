@@ -1,4 +1,5 @@
-// Build the complete stylesheet into packages/core/dist (readable + minified).
+// @summary: Build the complete stylesheet into packages/core/dist (readable + minified).
+// @usage: pnpm build
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { buildCss } from '@blue-css/engine'
 

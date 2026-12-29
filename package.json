@@ -13,11 +13,16 @@
     "examples": "pnpm build && node scripts/build-examples.mjs",
     "docs:dev": "pnpm --filter blue-css-docs dev",
     "docs:generate": "pnpm --filter blue-css-docs generate",
-    "docs:pages": "pnpm --filter blue-css-docs generate:pages"
+    "docs:pages": "pnpm --filter blue-css-docs generate:pages",
+    "commitlint": "commitlint",
+    "prepare": "husky"
   },
   "devDependencies": {
     "@blue-css/cli": "workspace:*",
     "@blue-css/core": "workspace:*",
-    "@blue-css/engine": "workspace:*"
+    "@blue-css/engine": "workspace:*",
+    "@commitlint/cli": "^21.2.3",
+    "@commitlint/config-conventional": "^21.2.3",
+    "husky": "^9.1.7"
   }
 }
