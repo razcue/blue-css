@@ -4,7 +4,7 @@
   "type": "module",
   "packageManager": "pnpm@10.28.0",
   "engines": {
-    "node": ">=20"
+    "node": ">=22"
   },
   "scripts": {
     "build": "node scripts/build-dist.mjs",
@@ -23,6 +23,7 @@
     "@blue-css/engine": "workspace:*",
     "@commitlint/cli": "^21.2.3",
     "@commitlint/config-conventional": "^21.2.3",
-    "husky": "^9.1.7"
+    "husky": "^9.1.7",
+    "playwright": "^1.66.1"
   }
 }

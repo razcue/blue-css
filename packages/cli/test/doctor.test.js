@@ -5,14 +5,8 @@ import { join } from 'node:path'
 import { Writable } from 'node:stream'
 import { after, before, describe, it } from 'node:test'
 import { run } from '../src/cli.js'
-import { loadChromium, serveDirectory } from '../src/doctor.js'
-
-let hasBrowser = true
-try {
-  loadChromium()
-} catch {
-  hasBrowser = false
-}
+import { serveDirectory } from '../src/doctor.js'
+import { browserSkip } from './browser.js'
 
 const page = (title, body, css = '/blue.css') =>
   `<!doctype html><html><head><title>${title}</title>${css ? `<link rel="stylesheet" href="${css}">` : ''}</head><body>${body}</body></html>`
@@ -69,7 +63,7 @@ describe('serveDirectory', () => {
   })
 })
 
-describe('blue-css doctor', { skip: !hasBrowser && 'Playwright is not installed' }, () => {
+describe('blue-css doctor', { skip: browserSkip() }, () => {
   it('flags modules that only runtime content needs, and exits 1', async () => {
     // The docs page is not scanned: its opted-out <dialog> must not count either way.
     assert.equal((await cli(['build', 'dist/index.html', 'dist/cms.html', '-o', 'dist/blue.css'])).code, 0)
