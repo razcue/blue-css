@@ -6,7 +6,8 @@
 - [x] T3 (package.*, ci.R6) packed-package tests and CI job
 - [x] T4 (release.R1, R2) tag check and release workflow
 - [x] T5 names in docs, README and RFC; docs build passes
-- [ ] T6 owner publishes 0.1.0 and sets the trusted publisher
+- [x] T6 owner publishes 0.1.0 and sets the trusted publisher
+  - evidence: npm serves 0.1.0; npm lists the publisher as "Pending validation" until the first workflow publish (deadline 2027-01-01 12:49 UTC)
 - [ ] T7 (release.*) first release through the workflow, then merge the specs
 
 ## Verification
@@ -17,5 +18,5 @@
 | release.R2.S1 | `scripts/release/check.test.mjs`; `check.mjs v0.2.0` → exit 1, names both | ✅ |
 | release.R2.S2 | `scripts/release/check.test.mjs` | ✅ |
 | release.R1.S1 | needs T7 | ⏳ |
-| release.R2.S3 | needs T7: tag v0.1.0 after publishing it by hand | ⏳ |
+| release.R2.S3 | run 52753499433 (tag v0.1.0): "already exists on npm: not published again"; GitHub release created | ✅ |
 | release.R3.S1 | needs T7 | ⏳ |
