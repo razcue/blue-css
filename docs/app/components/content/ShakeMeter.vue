@@ -1,22 +1,32 @@
 <script setup lang="ts">
 // Real tree-shaking results for the example pages in this repository, measured
 // when these docs were built: full stylesheet vs. what each page ships.
-const props = withDefaults(defineProps<{ savedLabel?: string, source?: string }>(), {
-  savedLabel: 'less CSS on the sign-in page',
-  source: '',
-})
+const props = defineProps<{ source?: string }>()
 const blue = useAppConfig().blue as {
   full: { gzip: number, modules: number }
   examples: { name: string, gzip: number, modules: number }[]
 }
-const labels: Record<string, string> = {
-  'login': 'Sign-in page',
-  'dashboard': 'Dashboard with sidebar, cards, tabs and a table',
-  'kitchen-sink': 'Kitchen sink: every recipe on one page',
-}
+const text = useText({
+  en: {
+    'saved': 'less CSS on the sign-in page',
+    'modules': 'modules',
+    'full': 'Everything Blue ships, untouched',
+    'login': 'Sign-in page',
+    'dashboard': 'Dashboard with sidebar, cards, tabs and a table',
+    'kitchen-sink': 'Kitchen sink: every recipe on one page',
+  },
+  es: {
+    'saved': 'menos CSS en la página de inicio de sesión',
+    'modules': 'módulos',
+    'full': 'Todo lo que incluye Blue, sin recortar',
+    'login': 'Página de inicio de sesión',
+    'dashboard': 'Panel con barra lateral, tarjetas, pestañas y una tabla',
+    'kitchen-sink': 'Todas las recetas en una página',
+  },
+})
 const rows = computed(() => [
-  { label: 'Everything Blue ships, untouched', gzip: blue.full.gzip, modules: blue.full.modules, full: true },
-  ...blue.examples.map(e => ({ label: labels[e.name] ?? e.name, gzip: e.gzip, modules: e.modules, full: false })),
+  { label: text.value.full, gzip: blue.full.gzip, modules: blue.full.modules, full: true },
+  ...blue.examples.map(e => ({ label: (text.value as Record<string, string>)[e.name] ?? e.name, gzip: e.gzip, modules: e.modules, full: false })),
 ])
 const login = blue.examples.find(e => e.name === 'login')!
 const saved = Math.round((1 - login.gzip / blue.full.gzip) * 100)
@@ -49,14 +59,14 @@ const kb = (n: number) => (n / 1024).toFixed(1)
         {{ Math.round(saved * progress) }}%
       </p>
       <p class="pb-2 text-sm text-muted">
-        {{ props.savedLabel }}
+        {{ text.saved }}
       </p>
     </div>
     <div class="mt-5 space-y-4">
       <div v-for="row in rows" :key="row.label">
         <div class="mb-1.5 flex justify-between gap-4 text-sm">
           <span class="text-toned">{{ row.label }}</span>
-          <span class="shrink-0 whitespace-nowrap font-mono tabular-nums text-highlighted">{{ kb(row.gzip * progress) }} kB · {{ row.modules }} modules</span>
+          <span class="shrink-0 whitespace-nowrap font-mono tabular-nums text-highlighted">{{ kb(row.gzip * progress) }} kB · {{ row.modules }} {{ text.modules }}</span>
         </div>
         <div class="h-3 overflow-hidden rounded-full bg-accented">
           <div

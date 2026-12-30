@@ -1,6 +1,7 @@
 ---
 id: 002-package
-status: in-progress
+status: done
+merged: 2026-12-30
 ---
 
 # One npm package: @razcue/blue-css

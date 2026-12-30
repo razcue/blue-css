@@ -5,7 +5,8 @@ interface Line {
   t: 'cmd' | 'ok' | 'err' | 'out' | 'info' | 'gap'
   text?: string
 }
-const props = withDefaults(defineProps<{ title?: string, lines: Line[], replay?: string }>(), { title: '~/app', replay: 'Replay' })
+const props = withDefaults(defineProps<{ title?: string, lines: Line[] }>(), { title: '~/app' })
+const text = useText({ en: { replay: 'Replay' }, es: { replay: 'Repetir' } })
 
 const root = ref<HTMLElement>()
 const armed = ref(false)
@@ -48,9 +49,9 @@ onMounted(() => {
       <span class="size-3 rounded-full bg-[#febc2e]" />
       <span class="size-3 rounded-full bg-[#28c840]" />
       <span class="ml-2 truncate font-mono text-xs text-[#8b9bbd]">{{ title }}</span>
-      <button v-if="armed" type="button" class="ml-auto flex items-center gap-1 rounded px-1.5 py-0.5 font-mono text-xs text-[#8b9bbd] hover:bg-white/5 hover:text-[#e6efff]" :aria-label="replay" @click="play">
+      <button v-if="armed" type="button" class="ml-auto flex items-center gap-1 rounded px-1.5 py-0.5 font-mono text-xs text-[#8b9bbd] hover:bg-white/5 hover:text-[#e6efff]" @click="play">
         <UIcon name="i-lucide-rotate-ccw" class="size-3.5" />
-        {{ replay }}
+        {{ text.replay }}
       </button>
     </div>
     <div :key="run" class="space-y-1 overflow-x-auto px-4 py-4 font-mono text-[13px] leading-relaxed sm:text-sm">

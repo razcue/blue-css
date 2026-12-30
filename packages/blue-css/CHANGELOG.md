@@ -2,6 +2,12 @@
 
 While the version is 0.x, a minor release may contain breaking changes.
 
+## 0.1.2
+
+- Fix: the help text (`<small>`) of an invalid field is red, as documented. It stayed gray. It works
+  inside the `<label>`, after the field or after the label, with `aria-invalid="true"` and after the
+  browser finds the value invalid.
+
 ## 0.1.1
 
 No code changes. First version published from GitHub Actions, so npm shows the commit and workflow

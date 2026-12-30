@@ -5,13 +5,14 @@
   "scripts": {
     "dev": "nuxt dev",
     "build": "nuxt build",
-    "generate": "nuxt generate",
+    "generate": "nuxt generate && node scripts/site-base.mjs .output/public && node scripts/check-site.mjs .output/public",
     "preview": "nuxt preview",
-    "generate:pages": "NUXT_APP_BASE_URL=${NUXT_APP_BASE_URL:-/blue-css/} nuxt generate && NUXT_APP_BASE_URL=${NUXT_APP_BASE_URL:-/blue-css/} node scripts/site-base.mjs .output/public",
+    "generate:pages": "NUXT_APP_BASE_URL=${NUXT_APP_BASE_URL:-/blue-css/} pnpm run generate",
     "postinstall": "nuxt prepare",
     "test": "node --test \"scripts/*.test.mjs\""
   },
   "dependencies": {
+    "@nuxtjs/i18n": "^10.8.0",
     "@razcue/blue-css": "workspace:*",
     "better-sqlite3": "^12.11.1",
     "docus": "^5.15.0",

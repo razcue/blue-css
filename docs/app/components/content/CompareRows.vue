@@ -1,9 +1,10 @@
 <script setup lang="ts">
 // "On your own" vs "with Blue CSS", one row per concern; rows slide in once when visible.
 interface Row { topic: string, without: string, with: string }
-withDefaults(defineProps<{ rows: Row[], withoutTitle?: string, withTitle?: string }>(), {
-  withoutTitle: 'On your own',
-  withTitle: 'With Blue CSS',
+defineProps<{ rows: Row[] }>()
+const text = useText({
+  en: { without: 'On your own', with: 'With Blue CSS' },
+  es: { without: 'Por tu cuenta', with: 'Con Blue CSS' },
 })
 const root = ref<HTMLElement>()
 const armed = ref(false)
@@ -25,8 +26,8 @@ onMounted(() => {
   <div ref="root" class="not-prose w-full overflow-hidden rounded-xl border border-default text-left" :class="{ armed, playing }">
     <div class="hidden grid-cols-[minmax(9rem,0.8fr)_1fr_1fr] gap-4 border-b border-default bg-elevated px-5 py-3 text-xs font-semibold uppercase tracking-wide text-muted md:grid">
       <span />
-      <span class="flex items-center gap-1.5"><UIcon name="i-lucide-x" class="size-4 text-[#ff5f57]" />{{ withoutTitle }}</span>
-      <span class="flex items-center gap-1.5"><UIcon name="i-lucide-check" class="size-4 text-primary" />{{ withTitle }}</span>
+      <span class="flex items-center gap-1.5"><UIcon name="i-lucide-x" class="size-4 text-[#ff5f57]" />{{ text.without }}</span>
+      <span class="flex items-center gap-1.5"><UIcon name="i-lucide-check" class="size-4 text-primary" />{{ text.with }}</span>
     </div>
     <div
       v-for="(row, i) in rows"

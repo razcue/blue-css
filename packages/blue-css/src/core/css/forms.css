@@ -65,8 +65,10 @@
   color: var(--muted-foreground);
 }
 
-:where(:is(input, select, textarea)[aria-invalid="true"] + small),
-:where(label:has([aria-invalid="true"]) > small) {
+/* `small` stays outside :where() to beat the gray above, which counts one element. */
+:where(:is(input, select, textarea):is([aria-invalid="true"], :user-invalid)) + small,
+:where(label:has(:is([aria-invalid="true"], :user-invalid))) > small,
+:where(label:has(:is([aria-invalid="true"], :user-invalid))) + small {
   color: var(--destructive);
 }
 

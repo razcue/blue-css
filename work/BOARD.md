@@ -4,5 +4,7 @@
 
 | Work | Status | Progress | Next |
 |---|---|---|---|
+| [feature 001-invalid-help-text](features/001-invalid-help-text.md) — Help text of an invalid field is red | done | 2/2 | — |
 | [change 001-ci](changes/001-ci) — Continuous integration | done | 4/4 | — |
-| [change 002-package](changes/002-package) — One npm package: @razcue/blue-css | in-progress | 6/7 | T7 (release.*) first release through the workflow, then merge the specs |
+| [change 002-package](changes/002-package) — One npm package: @razcue/blue-css | done | 7/7 | — |
+| [change 003-docs-i18n](changes/003-docs-i18n) — Docs in English and Spanish | in-progress | 8/9 | T7 live site after the push, then merge the specs |

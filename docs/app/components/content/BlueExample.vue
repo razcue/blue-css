@@ -19,6 +19,10 @@ const props = withDefaults(defineProps<{
 }>(), { center: false, padding: '1.5rem' })
 
 const slots = useSlots()
+const text = useText({
+  en: { caption: 'Rendered with Blue CSS · no classes', title: 'Blue CSS preview' },
+  es: { caption: 'Renderizado con Blue CSS · sin clases', title: 'Vista previa de Blue CSS' },
+})
 const appConfig = useAppConfig()
 const { app } = useRuntimeConfig()
 const colorMode = useColorMode()
@@ -95,7 +99,7 @@ const frameHeight = computed(() => {
   <div class="blue-example not-prose my-5 overflow-hidden rounded-xl border border-default">
     <div class="flex items-center gap-2 border-b border-default bg-elevated px-4 py-2 text-xs text-muted">
       <UIcon name="i-lucide-eye" class="size-3.5" />
-      <span>Rendered with Blue CSS · no classes</span>
+      <span>{{ text.caption }}</span>
     </div>
     <ClientOnly>
       <iframe
@@ -103,7 +107,7 @@ const frameHeight = computed(() => {
         :srcdoc="srcdoc"
         :style="{ height: frameHeight }"
         class="block w-full"
-        title="Blue CSS preview"
+        :title="text.title"
         loading="lazy"
         @load="onLoad"
       />

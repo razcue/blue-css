@@ -355,4 +355,6 @@ The `release` workflow runs every check, publishes to npm and creates the GitHub
 check fails, or the tag does not match the version and changelog, nothing is published.
 
 npm trusts the workflow directly, so no token is stored. The setting is on npmjs.com, in the
-package's **Settings → Trusted publisher**: GitHub Actions, `razcue/blue-css`, `release.yml`.
+package's **Settings → Trusted publisher**: GitHub Actions, `razcue/blue-css`, `release.yml`. It must
+allow `npm publish`: by default npm only allows staged publishing, and the run fails with `403 OIDC
+permission denied for this action`. A new setting expires unless a publish succeeds within 2 days.

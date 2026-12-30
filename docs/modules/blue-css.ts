@@ -2,7 +2,7 @@
  * Dogfooding: the docs render every recipe with the real Blue CSS.
  *
  * - Builds the full stylesheet (core + reka preset) and serves it at
- *   <baseURL>blue-css/blue.css for the live previews (isolated iframes, so
+ *   <baseURL>preview/blue.css for the live previews (isolated iframes, so
  *   Blue never touches the Docus/Tailwind page itself).
  * - Exposes build facts to the app (useAppConfig().blue): sizes, per-example
  *   tree-shaking results, every module with its triggers, every design token.
@@ -74,7 +74,9 @@ export default defineNuxtModule({
     await mkdir(dir, { recursive: true })
     await writeFile(join(dir, 'blue.css'), full.css)
     nuxt.options.nitro.publicAssets ||= []
-    nuxt.options.nitro.publicAssets.push({ dir, baseURL: '/blue-css', maxAge: 0 })
+    // Not /blue-css: that is also the base path on GitHub Pages, and Nitro skips prerendering every
+    // address under a public folder, which left the site without its social images.
+    nuxt.options.nitro.publicAssets.push({ dir, baseURL: '/preview', maxAge: 0 })
 
     nuxt.options.nitro.prerender ||= {}
     nuxt.options.nitro.prerender.routes = [
@@ -92,7 +94,7 @@ export default defineNuxtModule({
 
     nuxt.options.appConfig.blue = {
       version: pkg.version,
-      css: `blue-css/blue.css?v=${contentHash(full.css)}`,
+      css: `preview/blue.css?v=${contentHash(full.css)}`,
       full: { bytes: fullCoreOnly.bytes, gzip: fullCoreOnly.gzip, modules: fullCoreOnly.included.length },
       fullWithReka: { bytes: full.bytes, gzip: full.gzip, modules: full.included.length },
       examples,

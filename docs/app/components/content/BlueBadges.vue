@@ -5,12 +5,16 @@ const blue = useAppConfig().blue as {
   full: { gzip: number, modules: number }
 }
 const kb = (n: number) => `${(n / 1024).toFixed(1)} kB`
-const items = [
+const text = useText({
+  en: { all: 'gzip, everything', modules: 'modules', classes: 'classes' },
+  es: { all: 'gzip, todo incluido', modules: 'módulos', classes: 'clases' },
+})
+const items = computed(() => [
   { icon: 'i-lucide-tag', label: `v${blue.version}` },
-  { icon: 'i-lucide-package', label: `${kb(blue.full.gzip)} gzip, everything` },
-  { icon: 'i-lucide-boxes', label: `${blue.full.modules} modules` },
-  { icon: 'i-lucide-ban', label: '0 classes' },
-]
+  { icon: 'i-lucide-package', label: `${kb(blue.full.gzip)} ${text.value.all}` },
+  { icon: 'i-lucide-boxes', label: `${blue.full.modules} ${text.value.modules}` },
+  { icon: 'i-lucide-ban', label: `0 ${text.value.classes}` },
+])
 </script>
 
 <template>

@@ -1,6 +1,6 @@
 {
   "name": "@razcue/blue-css",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Classless, semantic CSS for MVPs: write accessible HTML, ship only the styles your build output uses. Vite plugin, Nuxt module, CLI and reka-ui preset.",
   "type": "module",
   "license": "MIT",

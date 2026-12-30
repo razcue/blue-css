@@ -3,6 +3,11 @@
 // markup rendered with the real Blue CSS appears on the right.
 const props = withDefaults(defineProps<{ title?: string, height?: number }>(), { title: 'login.html', height: 470 })
 
+const text = useText({
+  en: { classes: '0 classes', caption: 'Rendered with Blue CSS', title: 'Blue CSS login example' },
+  es: { classes: '0 clases', caption: 'Renderizado con Blue CSS', title: 'Ejemplo de inicio de sesión con Blue CSS' },
+})
+
 const source = `<main>
   <article>
     <header>
@@ -69,7 +74,7 @@ onMounted(() => {
         <span class="size-3 rounded-full bg-[#febc2e]" />
         <span class="size-3 rounded-full bg-[#28c840]" />
         <span class="ml-2 truncate font-mono text-xs text-[#8b9bbd]">{{ props.title }}</span>
-        <span class="ml-auto rounded bg-white/5 px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-wide text-[#8b9bbd]">0 classes</span>
+        <span class="ml-auto rounded bg-white/5 px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-wide text-[#8b9bbd]">{{ text.classes }}</span>
       </div>
       <pre class="overflow-x-auto px-4 py-4 font-mono text-[12.5px] leading-relaxed text-[#cdd9f2]"><code><span
         v-for="(line, i) in lines"
@@ -82,10 +87,10 @@ onMounted(() => {
     <div class="result z-10 col-start-2 col-end-13 row-start-2 -mt-6 self-start overflow-hidden rounded-xl border border-default bg-default shadow-2xl sm:col-start-5 sm:row-start-1 sm:mt-40 shadow-black/10 dark:shadow-black/40" :style="{ '--d': `${0.2 + lines.length * 0.07}s` }">
       <div class="flex items-center gap-2 border-b border-default bg-elevated px-4 py-2.5 text-xs text-muted">
         <UIcon name="i-lucide-eye" class="size-3.5 text-primary" />
-        Rendered with Blue CSS
+        {{ text.caption }}
       </div>
       <ClientOnly>
-        <iframe :srcdoc="srcdoc" :style="{ height: `${props.height}px` }" class="block w-full" title="Blue CSS login example" />
+        <iframe :srcdoc="srcdoc" :style="{ height: `${props.height}px` }" class="block w-full" :title="text.title" />
         <template #fallback>
           <div :style="{ height: `${props.height}px` }" />
         </template>

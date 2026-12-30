@@ -1,4 +1,5 @@
 ---
+title: Blue CSS
 seo:
   title: Blue CSS — write good HTML, ship no CSS
   description: Classless, semantic CSS for solo developers building MVPs. Style accessible HTML with no classes, ship only the CSS your build output uses, and keep Tailwind, shadcn and reka-ui alongside.
@@ -23,7 +24,7 @@ Blue CSS styles semantic, accessible HTML — app shells, forms, tables, cards, 
   :::u-button
   ---
   size: xl
-  to: /getting-started/installation
+  to: /en/getting-started/installation
   trailing-icon: i-lucide-arrow-right
   ---
   Get started
@@ -99,7 +100,7 @@ The Nuxt module and the Vite plugin serve the full stylesheet in development and
   ---
   color: neutral
   variant: outline
-  to: /integrations/nuxt
+  to: /en/integrations/nuxt
   trailing-icon: i-lucide-arrow-right
   ---
   Integrations
@@ -140,7 +141,7 @@ Declare the layer order once. Utilities beat Blue, Blue beats Tailwind's reset, 
   ---
   color: neutral
   variant: outline
-  to: /getting-started/tailwind-and-shadcn
+  to: /en/getting-started/tailwind-and-shadcn
   trailing-icon: i-lucide-arrow-right
   ---
   Tailwind and shadcn
@@ -168,7 +169,7 @@ How it works
   :::u-page-feature
   ---
   icon: i-lucide-code-xml
-  to: /recipes/app-shell
+  to: /en/recipes/app-shell
   ---
   #title
   Write semantic HTML
@@ -180,7 +181,7 @@ How it works
   :::u-page-feature
   ---
   icon: i-lucide-hammer
-  to: /integrations/vite
+  to: /en/integrations/vite
   ---
   #title
   Build as usual
@@ -192,7 +193,7 @@ How it works
   :::u-page-feature
   ---
   icon: i-lucide-package-check
-  to: /reference/modules
+  to: /en/reference/modules
   ---
   #title
   Ship what's used
@@ -210,7 +211,7 @@ What you get
   :::u-page-feature
   ---
   icon: i-lucide-layout-dashboard
-  to: /recipes/app-shell
+  to: /en/recipes/app-shell
   ---
   #title
   App-ready recipes
@@ -222,7 +223,7 @@ What you get
   :::u-page-feature
   ---
   icon: i-lucide-accessibility
-  to: /recipes/aria-widgets
+  to: /en/recipes/aria-widgets
   ---
   #title
   ARIA widgets, any library
@@ -234,7 +235,7 @@ What you get
   :::u-page-feature
   ---
   icon: i-lucide-palette
-  to: /reference/tokens
+  to: /en/reference/tokens
   ---
   #title
   shadcn tokens
@@ -246,7 +247,7 @@ What you get
   :::u-page-feature
   ---
   icon: i-lucide-component
-  to: /integrations/reka-ui
+  to: /en/integrations/reka-ui
   ---
   #title
   reka-ui preset
@@ -258,7 +259,7 @@ What you get
   :::u-page-feature
   ---
   icon: i-simple-icons-nuxtdotjs
-  to: /integrations/nuxt
+  to: /en/integrations/nuxt
   ---
   #title
   Nuxt and Vite
@@ -270,7 +271,7 @@ What you get
   :::u-page-feature
   ---
   icon: i-lucide-stethoscope
-  to: /integrations/doctor
+  to: /en/integrations/doctor
   ---
   #title
   blue-css doctor
@@ -287,10 +288,10 @@ description: Nuxt 3.10+ or Vite 5+. No runtime JavaScript is added to your app.
 variant: subtle
 links:
   - label: Read the installation guide
-    to: /getting-started/installation
+    to: /en/getting-started/installation
     trailingIcon: i-lucide-arrow-right
   - label: Browse the recipes
-    to: /recipes/app-shell
+    to: /en/recipes/app-shell
     color: neutral
     variant: outline
 ---

@@ -12,6 +12,24 @@ Blue CSS and uses it for every example.
   token. The homepage meter and the Reference tables read it, so they cannot go
   stale.
 
+## Two languages
+
+Every page exists in English (`content/en/`) and Spanish (`content/es/`), at the same path. English
+is the source: each Spanish file records a hash of the English one it was made from. The docs tests
+fail, and nothing is published, while a translation is missing or outdated.
+
+After changing or adding an English page:
+
+1. Update the same file in `content/es/`. Code blocks stay identical; links start with `/es/`.
+2. Record the new hash, then check:
+
+   ```bash
+   node docs/scripts/translations.mjs stamp 2.recipes/4.forms.md
+   node docs/scripts/translations.mjs check
+   ```
+
+Texts inside components use `useText({ en: {…}, es: {…} })`.
+
 ## Local development
 
 From the repository root:
@@ -69,14 +87,18 @@ push replaces any run still waiting behind it.
 1. Installs the workspace with `pnpm install --frozen-lockfile`. The pnpm
    version comes from `packageManager` in the root `package.json`, and Node 22
    is used.
-2. Runs the docs tests (`pnpm --filter blue-css-docs test`).
+2. Runs the docs tests (`pnpm --filter blue-css-docs test`), which also check the translations.
 3. Runs `pnpm docs:pages`:
    - **`nuxt generate`** with `NUXT_APP_BASE_URL` set to the base path. Every
      content page is listed for prerendering by `modules/blue-css.ts`, because
      Nitro's crawler doesn't follow links that carry a base path.
    - **`scripts/site-base.mjs`** adds the base path to the URLs Docus writes
      without it: `llms.txt`, `llms-full.txt`, `sitemap.md`, canonical links
-     and the favicon link.
+     and the favicon link. It also writes the root page, which opens the
+     visitor's language, and a redirect to `/en/…` from each address without
+     a language.
+   - **`scripts/check-site.mjs`** checks the result: every page in both
+     languages, links, link previews, analytics, search engine tags, sitemap and `llms.txt`.
 4. Uploads `docs/.output/public` and deploys it.
 
 If any step fails, nothing is published and the live site stays as it was.
@@ -98,8 +120,8 @@ For a custom domain:
    DNS records GitHub shows there. No `CNAME` file is needed: Pages ignores it
    when deploying from Actions.
 
-With `DOCS_BASE_URL=/`, `site-base.mjs` changes nothing and `robots.txt` is
-generated, since it only makes sense at a domain root.
+With `DOCS_BASE_URL=/`, `site-base.mjs` only writes the root page and the
+redirects, and `robots.txt` is generated, since it only makes sense at a domain root.
 
 ### Other hosts
 
@@ -125,5 +147,5 @@ its MCP endpoint at `/mcp`. The static build has none.
 | `pnpm install --frozen-lockfile` fails | `pnpm-lock.yaml` is out of date. Run `pnpm install` locally and commit the lockfile. |
 | The homepage works but other pages are 404 | A page wasn't prerendered. Content pages are listed automatically from `content/`. A page outside it needs adding to `nitro.prerender.routes` in `nuxt.config.ts`. |
 | Pages load without styles, or assets 404 | The base path doesn't match where the site is served. Check `DOCS_BASE_URL`: it needs a leading and a trailing slash. |
-| Live previews are unstyled | The previews load `<base>blue-css/blue.css`. Check that file exists in `docs/.output/public/blue-css/`. |
+| Live previews are unstyled | The previews load `<base>preview/blue.css`. Check that file exists in `docs/.output/public/preview/`. |
 | Warnings about Google Fonts or other font providers during the build | Harmless. They only appear where the network blocks those hosts, and fonts fall back to the system stack. |

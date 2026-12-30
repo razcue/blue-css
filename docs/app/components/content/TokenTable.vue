@@ -5,6 +5,10 @@ interface Token { name: string, value: string, light: string, dark: string, shad
 const tokens = computed(() => ((useAppConfig().blue as { tokens: Token[] }).tokens)
   .filter(t => (props.group === 'shadcn' ? t.shadcn : !t.shadcn)))
 const isColor = (v: string) => /^(oklch|#|rgb|hsl|color-mix)/.test(v)
+const text = useText({
+  en: { token: 'Token', light: 'Light', dark: 'Dark' },
+  es: { token: 'Token', light: 'Claro', dark: 'Oscuro' },
+})
 </script>
 
 <template>
@@ -12,9 +16,9 @@ const isColor = (v: string) => /^(oklch|#|rgb|hsl|color-mix)/.test(v)
     <table class="w-full text-left text-sm">
       <thead class="bg-elevated text-xs uppercase tracking-wide text-muted">
         <tr>
-          <th class="px-4 py-2.5 font-semibold">Token</th>
-          <th class="px-4 py-2.5 font-semibold">Light</th>
-          <th class="px-4 py-2.5 font-semibold">Dark</th>
+          <th class="px-4 py-2.5 font-semibold">{{ text.token }}</th>
+          <th class="px-4 py-2.5 font-semibold">{{ text.light }}</th>
+          <th class="px-4 py-2.5 font-semibold">{{ text.dark }}</th>
         </tr>
       </thead>
       <tbody>
