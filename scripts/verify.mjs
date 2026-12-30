@@ -11,7 +11,7 @@
 import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises'
 import { createRequire } from 'node:module'
 import { fileURLToPath } from 'node:url'
-import { buildCss } from '@blue-css/engine'
+import { buildCss } from '@razcue/blue-css'
 
 const require = createRequire(import.meta.url)
 let chromium
@@ -27,7 +27,7 @@ const examples = new URL('examples/', root)
 const out = new URL('.verify/', root)
 await mkdir(out, { recursive: true })
 
-const fullCss = await readFile(new URL('packages/core/dist/blue.css', root), 'utf8')
+const fullCss = await readFile(new URL('packages/blue-css/dist/blue.css', root), 'utf8')
 const pages = (await readdir(examples)).filter((f) => f.endsWith('.html')).sort()
 const browser = await chromium.launch()
 let failures = 0

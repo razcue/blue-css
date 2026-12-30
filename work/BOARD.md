@@ -5,4 +5,4 @@
 | Work | Status | Progress | Next |
 |---|---|---|---|
 | [change 001-ci](changes/001-ci) — Continuous integration | done | 4/4 | — |
-| [change 002-package](changes/002-package) — One npm package: @razcue/blue-css | draft | 0/2 | T1 (cap.R1.S1) test: … |
+| [change 002-package](changes/002-package) — One npm package: @razcue/blue-css | in-progress | 5/7 | T6 owner publishes 0.1.0 and sets the trusted publisher |

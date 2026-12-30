@@ -1,6 +1,6 @@
 <script setup lang="ts">
 // Every CSS module and what triggers it, read from the manifests when the docs were built.
-const props = withDefaults(defineProps<{ manifest?: string }>(), { manifest: '@blue-css/core' })
+const props = withDefaults(defineProps<{ manifest?: string }>(), { manifest: '@razcue/blue-css' })
 interface Mod { id: string, manifest: string, layer: string, always: boolean, triggers: string[], deps: string[] }
 const modules = computed(() => ((useAppConfig().blue as { modules: Mod[] }).modules).filter(m => m.manifest === props.manifest))
 </script>

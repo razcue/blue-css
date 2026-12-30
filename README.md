@@ -23,12 +23,16 @@ See [RFC.md](./RFC.md) for the design and roadmap.
 
 ## Quick start
 
+```bash
+npm install -D @razcue/blue-css
+```
+
 ### Nuxt
 
 ```ts
 // nuxt.config.ts
 export default defineNuxtConfig({
-  modules: ['@blue-css/nuxt'],
+  modules: ['@razcue/blue-css/nuxt'],
   blue: {
     safelist: [],   // module ids or tokens for content rendered at runtime
     content: [],    // extra globs to scan, e.g. 'content/**/*.md'
@@ -46,7 +50,7 @@ export default defineNuxtConfig({
 
 ```js
 // vite.config.js
-import blue from '@blue-css/vite'
+import blue from '@razcue/blue-css/vite'
 
 export default defineConfig({ plugins: [blue()] })
 ```
@@ -60,10 +64,10 @@ export default defineConfig({ plugins: [blue()] })
 ### reka-ui (the shadcn-vue primitives), with no classes
 
 ```js
-import reka from '@blue-css/preset-reka'
+import reka from '@razcue/blue-css/preset-reka'
 
 blue({ presets: [reka] })                                 // Vite
-export default defineNuxtConfig({ blue: { presets: ['@blue-css/preset-reka'] } })  // Nuxt
+export default defineNuxtConfig({ blue: { presets: ['@razcue/blue-css/preset-reka'] } })  // Nuxt
 ```
 
 Use reka-ui's unstyled primitives as they are:
@@ -92,14 +96,13 @@ Use reka-ui's unstyled primitives as they are:
   - set Progress's indicator transform as reka's docs show;
   - put a `DialogClose` directly in `DialogContent` (outside header and
     footer) and it becomes the corner "×".
-- **Try it:** `packages/preset-reka/playground` renders every covered primitive
+- **Try it:** `packages/blue-css/playground/reka` renders every covered primitive
   (`?c=dialog`, `?c=select`, …).
 
 ### Anything else
 
 ```html
-<!-- once published; until then: pnpm build → packages/core/dist/blue.min.css -->
-<link rel="stylesheet" href="https://unpkg.com/@blue-css/core/dist/blue.min.css">
+<link rel="stylesheet" href="https://unpkg.com/@razcue/blue-css/dist/blue.min.css">
 ```
 
 In production, run the CLI **after** your framework builds:
@@ -213,7 +216,7 @@ Declare the layer order once, before importing either:
 ```css
 @layer theme, base, blue, components, utilities;
 @import "tailwindcss";
-@import "@blue-css/core/blue.css"; /* declares its own blue.* sub-layers */
+@import "@razcue/blue-css/blue.css"; /* declares its own blue.* sub-layers */
 ```
 
 - Utilities always beat Blue, and Blue beats Tailwind's preflight. Build with
@@ -238,7 +241,7 @@ Options: `--safelist dialog,attr:role=tab`, `--preset <pkg>`, `--no-reset`,
 Or use a `blue.config.mjs`:
 
 ```js
-import { defineConfig } from '@blue-css/engine'
+import { defineConfig } from '@razcue/blue-css'
 
 export default defineConfig({
   content: ['.output/public', '.output/server/chunks'],
@@ -320,17 +323,36 @@ the one-time setup, custom domains and troubleshooting, see
 pnpm install   # Node 22.22.3+ or 24.15+
 pnpm exec playwright install chromium   # once, for the browser tests and verify
 pnpm test      # engine, CLI, Vite (real builds) and Nuxt (end-to-end build) tests
-pnpm build     # packages/core/dist/blue.css (+ .min.css)
+pnpm build     # packages/blue-css/dist/blue.css (+ .min.css)
 pnpm verify    # screenshots every example with full vs. shaken CSS; must be pixel-identical
+pnpm test:package   # packs the npm package and installs it in separate projects (needs network)
 ```
 
 ```
-packages/core     CSS modules + manifest.js (the source of truth)
-packages/engine   scanner, resolver, builder (lightningcss)
-packages/cli      the `blue-css` binary
-packages/vite     Vite plugin (test/fixtures/app is a Vue app)
-packages/nuxt     Nuxt module (playground/ is a Nuxt app with a server component)
-packages/preset-reka  reka-ui preset (playground/ renders every covered primitive)
+packages/blue-css     the npm package, @razcue/blue-css
+  src/core            CSS modules + manifest.js (the source of truth)
+  src/engine          scanner, resolver, builder (lightningcss)
+  src/cli             the `blue-css` command
+  src/vite            Vite plugin
+  src/nuxt            Nuxt module
+  src/preset-reka     reka-ui preset
+  playground/         a Nuxt app and every reka-ui primitive covered
 docs/             Docus documentation site
 examples/         HTML recipes = docs = verification fixtures
 ```
+
+## Releasing
+
+1. Set the new version in `packages/blue-css/package.json` and add a `## <version>` section to its
+   `CHANGELOG.md`. Merge to `master`.
+2. Tag that commit and push the tag:
+
+   ```bash
+   git tag v0.1.1 && git push origin v0.1.1
+   ```
+
+The `release` workflow runs every check, publishes to npm and creates the GitHub release. If a
+check fails, or the tag does not match the version and changelog, nothing is published.
+
+npm trusts the workflow directly, so no token is stored. The setting is on npmjs.com, in the
+package's **Settings → Trusted publisher**: GitHub Actions, `razcue/blue-css`, `release.yml`.

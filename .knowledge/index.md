@@ -10,9 +10,9 @@ _(empty)_
 
 _(empty)_
 
-## decisions (0)
+## decisions (1)
 
-_(empty)_
+- [[single-npm-package]] — Everything ships as @razcue/blue-css with subpaths (/vite, /nuxt, /preset-reka) and the blue-css command; no separate packages or @blue-css scope. _(decision)_
 
 ## ux (0)
 

@@ -296,7 +296,7 @@ links:
 ---
 ```ts [nuxt.config.ts]
 export default defineNuxtConfig({
-  modules: ['@blue-css/nuxt'],
+  modules: ['@razcue/blue-css/nuxt'],
 })
 ```
 ::

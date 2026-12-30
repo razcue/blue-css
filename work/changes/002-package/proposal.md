@@ -1,6 +1,6 @@
 ---
 id: 002-package
-status: draft # draft | approved | in-progress | parked | done | dropped
+status: in-progress
 ---
 
 # One npm package: @razcue/blue-css
@@ -37,7 +37,7 @@ published. One package under the owner's existing scope is simpler to install, v
 - The old `@blue-css/*` names are dropped without aliases: they were never published.
 
 ## Open questions
-- [ ] Q1 Are the rules above right? → _answer_
+- [x] Q1 Are the rules above right? → yes, approved 2026-12-29
 
 ## Links
 - Order: 001-ci (done) → this → 003-docs-i18n → 004-plugin-mcp

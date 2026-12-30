@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// Every design token from packages/core/src/tokens.css, with light and dark swatches.
+// Every design token from packages/blue-css/src/core/css/tokens.css, with light and dark swatches.
 const props = withDefaults(defineProps<{ group?: 'shadcn' | 'blue' }>(), { group: 'shadcn' })
 interface Token { name: string, value: string, light: string, dark: string, shadcn: boolean }
 const tokens = computed(() => ((useAppConfig().blue as { tokens: Token[] }).tokens)

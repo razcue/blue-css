@@ -9,6 +9,7 @@
   "scripts": {
     "build": "node scripts/build-dist.mjs",
     "test": "pnpm -r --if-present test",
+    "test:package": "node --test \"scripts/**/*.test.mjs\"",
     "verify": "pnpm build && node scripts/verify.mjs",
     "examples": "pnpm build && node scripts/build-examples.mjs",
     "docs:dev": "pnpm --filter blue-css-docs dev",
@@ -18,11 +19,9 @@
     "prepare": "husky"
   },
   "devDependencies": {
-    "@blue-css/cli": "workspace:*",
-    "@blue-css/core": "workspace:*",
-    "@blue-css/engine": "workspace:*",
     "@commitlint/cli": "^21.2.3",
     "@commitlint/config-conventional": "^21.2.3",
+    "@razcue/blue-css": "workspace:*",
     "husky": "^9.1.7",
     "playwright": "^1.66.1"
   }

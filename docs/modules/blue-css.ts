@@ -11,8 +11,8 @@ import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { defineNuxtModule } from '@nuxt/kit'
-import { buildCss, contentHash, core } from '@blue-css/engine'
-import reka from '@blue-css/preset-reka'
+import { buildCss, contentHash, core } from '@razcue/blue-css'
+import reka from '@razcue/blue-css/preset-reka'
 
 const repo = fileURLToPath(new URL('../../', import.meta.url))
 
@@ -88,7 +88,7 @@ export default defineNuxtModule({
       examples.push({ name, bytes: r.bytes, gzip: r.gzip, modules: r.included.length })
     }
 
-    const pkg = JSON.parse(await readFile(join(repo, 'packages/core/package.json'), 'utf8'))
+    const pkg = JSON.parse(await readFile(join(repo, 'packages/blue-css/package.json'), 'utf8'))
 
     nuxt.options.appConfig.blue = {
       version: pkg.version,

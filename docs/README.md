@@ -30,7 +30,7 @@ mkdir -p /tmp/pages && cp -r docs/.output/public /tmp/pages/blue-css
 npx serve /tmp/pages    # then open http://localhost:3000/blue-css/
 ```
 
-Changes to `packages/core`, `packages/engine`, `packages/preset-reka` or
+Changes to `packages/blue-css` or
 `examples/` change the site too: restart `docs:dev` to rebuild the stylesheet
 and the facts.
 

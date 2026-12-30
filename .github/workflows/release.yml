@@ -1,0 +1,67 @@
+name: release
+
+# Publishes @razcue/blue-css when a tag v<version> is pushed. Steps: README.md, "Releasing".
+# npm trusts this workflow by its file name: renaming it breaks publishing.
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  # Fails in seconds on a wrong tag, before the slower checks.
+  tag:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: node scripts/release/check.mjs "$GITHUB_REF_NAME"
+
+  checks:
+    needs: tag
+    uses: ./.github/workflows/ci.yml
+
+  publish:
+    needs: checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write # create the GitHub release
+      id-token: write # sign in to npm as a trusted publisher, no token stored
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      # Trusted publishing needs npm 11.5.1 or later, which Node 24 includes.
+      # No dependency cache: a published build should not reuse one.
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+      - run: pnpm install --frozen-lockfile
+      - run: node scripts/release/check.mjs "$GITHUB_REF_NAME" --notes "$RUNNER_TEMP/notes.md"
+      - name: Publish to npm
+        working-directory: packages/blue-css
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          if [ "$(npm view "@razcue/blue-css@$version" version 2>/dev/null)" = "$version" ]; then
+            echo "::notice::@razcue/blue-css $version already exists on npm: not published again."
+          else
+            npm publish
+          fi
+      - name: Create the GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            echo "::notice::The GitHub release $GITHUB_REF_NAME already exists."
+          else
+            gh release create "$GITHUB_REF_NAME" --verify-tag --title "$GITHUB_REF_NAME" --notes-file "$RUNNER_TEMP/notes.md"
+          fi

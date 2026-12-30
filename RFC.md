@@ -1,6 +1,6 @@
 # RFC 0001 — Blue CSS
 
-Status: **accepted** · Milestone 1 in progress
+Status: **accepted** · Milestones 1–4 done
 
 ## 1. Goal
 
@@ -91,9 +91,9 @@ whichever headless library produced it:
 - `toolbar`, `separator`, select-only `combobox` buttons
 - `aria-pressed` toggle buttons, and role-less labels inside menus
 
-`@blue-css/preset-reka` styles reka-ui primitives used **without** shadcn's
+`@razcue/blue-css/preset-reka` styles reka-ui primitives used **without** shadcn's
 Tailwind classes. It uses only what reka renders, as recorded from real
-production DOM in `packages/preset-reka/playground`:
+production DOM in `packages/blue-css/playground/reka`:
 
 | Component | Hook used |
 |-----------|-----------|
@@ -192,9 +192,9 @@ All integrations share one engine: `scan(text) → tokens`,
 
 | Package           | When it runs                                                    |
 |-------------------|-----------------------------------------------------------------|
-| `@blue-css/cli`   | `blue-css build "dist/**/*.{html,js}" -o dist/blue.css` after any framework build |
-| `@blue-css/vite`  | In `generateBundle` it scans the in-memory chunks and the HTML entries, then `emitFile`s the CSS so the content hash is correct, and links it via `transformIndexHtml`. `plugin.api` exposes the result for SSR frameworks |
-| `@blue-css/nuxt`  | Scans every client chunk, plus the app's own modules in the server build (via a Vite `transform` hook), so server components and islands are covered. Writes `_nuxt/blue.<hash>.css`; a Nitro `render:html` plugin links it from SSR, prerendered and SPA pages |
+| `@razcue/blue-css`   | `blue-css build "dist/**/*.{html,js}" -o dist/blue.css` after any framework build |
+| `@razcue/blue-css/vite`  | In `generateBundle` it scans the in-memory chunks and the HTML entries, then `emitFile`s the CSS so the content hash is correct, and links it via `transformIndexHtml`. `plugin.api` exposes the result for SSR frameworks |
+| `@razcue/blue-css/nuxt`  | Scans every client chunk, plus the app's own modules in the server build (via a Vite `transform` hook), so server components and islands are covered. Writes `_nuxt/blue.<hash>.css`; a Nitro `render:html` plugin links it from SSR, prerendered and SPA pages |
 
 During development integrations serve the **full** CSS. Shaking happens only
 in production builds.
@@ -210,24 +210,25 @@ Evergreen browsers. Required: `:has()`, `:where()`, `@layer`, nesting,
 
 ```
 packages/
-  core/      CSS modules + manifest (source of truth)
-  engine/    scanner, resolver, builder (lightningcss)
-  cli/       `blue-css` binary
-  vite/      Vite plugin
-  nuxt/      Nuxt module
-  preset-reka/ reka-ui preset (playground/ renders every covered primitive)
+  blue-css/  the npm package `@razcue/blue-css`
+    src/core         CSS modules + manifest (source of truth)
+    src/engine       scanner, resolver, builder (lightningcss)
+    src/cli          `blue-css` command
+    src/vite         Vite plugin
+    src/nuxt         Nuxt module
+    src/preset-reka  reka-ui preset
 examples/    HTML recipes = fixtures for visual verification
 docs/        Docus site: live recipes, reference generated from the manifests
 ```
 
-The proposed `scanner` and `builder` packages were merged into `engine`. They
-always ship together, and a separate package would buy nothing yet.
+Everything ships as one package with subpath imports (`@razcue/blue-css/vite`,
+`/nuxt`, `/preset-reka`): one install and one version for every integration.
 
 ## 10. Milestones
 
 1. **Core + CLI shaker:** modules, manifest, engine, CLI, examples,
    visual verification. ✓
 2. Vite plugin ✓, Nuxt module ✓, `blue-css doctor` ✓.
-3. `@blue-css/preset-reka` ✓.
+3. `@razcue/blue-css/preset-reka` ✓.
 4. Docs site ✓: Docus 5, a custom homepage, live recipes rendered with Blue in
    isolated iframes, and reference tables generated from the manifests.

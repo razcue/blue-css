@@ -7,13 +7,15 @@ on:
   push:
     branches: [master]
   workflow_dispatch:
+  # The release workflow runs these checks before it publishes.
+  workflow_call:
 
 permissions:
   contents: read
 
 # A newer push to the same pull request replaces its running checks.
 concurrency:
-  group: ci-${{ github.event.pull_request.number || github.sha }}
+  group: ci-${{ github.workflow }}-${{ github.event.pull_request.number || github.sha }}
   cancel-in-progress: true
 
 env:
@@ -61,6 +63,21 @@ jobs:
           path: .verify/
           include-hidden-files: true
           if-no-files-found: ignore
+
+  # Packs the npm package and installs it in projects outside the repository.
+  package:
+    name: packed package
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm test:package
 
   # On master the pages workflow builds the docs and publishes them.
   docs:

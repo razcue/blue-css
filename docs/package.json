@@ -12,9 +12,7 @@
     "test": "node --test \"scripts/*.test.mjs\""
   },
   "dependencies": {
-    "@blue-css/core": "workspace:*",
-    "@blue-css/engine": "workspace:*",
-    "@blue-css/preset-reka": "workspace:*",
+    "@razcue/blue-css": "workspace:*",
     "better-sqlite3": "^12.11.1",
     "docus": "^5.15.0",
     "nuxt": "^4.6.4"

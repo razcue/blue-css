@@ -1,11 +1,21 @@
 # Tasks — One npm package: @razcue/blue-css
 
-- [ ] T1 (cap.R1.S1) test: …
-- [ ] T2 (cap.R1.S1) implement: …
-  - evidence: `npm test -- …` → 3 passed
+- [x] T1 (package.R1, R3) merge the packages, optional peers, preset by name
+  - evidence: package tests 67 passed, 0 skipped; `verify` six comparisons identical
+- [x] T2 (package.R2, R4) `dist` built on pack, published files
+- [x] T3 (package.*, ci.R6) packed-package tests and CI job
+- [x] T4 (release.R1, R2) tag check and release workflow
+- [x] T5 names in docs, README and RFC; docs build passes
+- [ ] T6 owner publishes 0.1.0 and sets the trusted publisher
+- [ ] T7 (release.*) first release through the workflow, then merge the specs
 
 ## Verification
 | Scenario | Evidence (test or check) | Result |
 |----------|--------------------------|--------|
-| cap.R1.S1 | `packages/shared/src/x.test.ts` (scenario id in the test name) | ✅ |
-| cap.R1.S2 | manual: opened /contact on mobile, the form submits | ✅ |
+| package.* | `scripts/release/package.test.mjs` (ids in the test names) | ✅ |
+| ci.R6.S1 | local: `!src/vite` in `files` → the test command fails | ✅ |
+| release.R2.S1 | `scripts/release/check.test.mjs`; `check.mjs v0.2.0` → exit 1, names both | ✅ |
+| release.R2.S2 | `scripts/release/check.test.mjs` | ✅ |
+| release.R1.S1 | needs T7 | ⏳ |
+| release.R2.S3 | needs T7: tag v0.1.0 after publishing it by hand | ⏳ |
+| release.R3.S1 | needs T7 | ⏳ |
