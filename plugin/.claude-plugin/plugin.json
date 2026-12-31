@@ -1,0 +1,14 @@
+{
+  "name": "blue-css",
+  "displayName": "Blue CSS",
+  "version": "0.2.0",
+  "description": "Build pages with Blue CSS: semantic, accessible HTML without classes, project setup, page checks and migration, plus an MCP server with the docs.",
+  "author": {
+    "name": "Rayko Azcue",
+    "url": "https://razcue.github.io/"
+  },
+  "homepage": "https://razcue.github.io/blue-css/",
+  "repository": "https://github.com/razcue/blue-css",
+  "license": "MIT",
+  "keywords": ["css", "classless", "semantic-html", "accessibility", "mcp", "nuxt", "vite"]
+}

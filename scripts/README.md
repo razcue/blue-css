@@ -8,7 +8,8 @@ Throwaway scripts go in `.agent-kit/scratch/` (gitignored).
 
 | Script | What it does | Usage | Test |
 |---|---|---|---|
-| [`build-dist`](build-dist.mjs) | Build the complete stylesheet into packages/blue-css/dist (readable + minified). | `pnpm build` | — |
-| [`check`](release/check.mjs) | Check a release tag against the package version and changelog, and write its release notes. | `node scripts/release/check.mjs v0.1.1 [--notes <file>]` | ✅ |
+| [`build-dist`](build-dist.mjs) | Build the complete stylesheet (readable + minified) and the MCP server's docs into packages/blue-css/dist. | `pnpm build` | — |
+| [`build-docs`](build-docs.mjs) | Write the English docs into packages/blue-css/dist/docs.json, as plain Markdown for the MCP server. | `pnpm build` | — |
+| [`check`](release/check.mjs) | Check a release tag against the versions of the package and the Claude plugin and the changelog, and write its release notes. | `node scripts/release/check.mjs v0.1.1 [--notes <file>]` | ✅ |
 | [`verify`](verify.mjs) | Visual verification of tree-shaking: full vs shaken CSS must render identically. | `pnpm verify` | — |
 <!-- scripts:end -->

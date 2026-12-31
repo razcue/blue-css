@@ -12,6 +12,7 @@ Usage
   blue-css full [options]                 write the complete stylesheet
   blue-css scan [content...] [options]    show which tokens and modules were detected
   blue-css doctor <target...> [options]   render pages, report elements whose styles were shaken away
+  blue-css mcp                            MCP server for AI clients: docs and an HTML check
 
 Content
   Globs or directories of your *built* output (HTML, JS chunks, JSON payloads),
@@ -53,7 +54,7 @@ const kb = (n) => `${(n / 1024).toFixed(1)} kB`
 /**
  * Run the CLI.
  * @param {string[]} argv arguments after the binary name
- * @param {{ cwd?: string, stdout?: NodeJS.WritableStream, stderr?: NodeJS.WritableStream }} [io]
+ * @param {{ cwd?: string, stdin?: NodeJS.ReadableStream, stdout?: NodeJS.WritableStream, stderr?: NodeJS.WritableStream }} [io]
  * @returns {Promise<number>} exit code
  */
 export async function run(argv, io = {}) {
@@ -92,21 +93,26 @@ export async function run(argv, io = {}) {
   const { values, positionals } = parsed
   const [command, ...content] = positionals
 
+  const version = async () => JSON.parse(await readFile(new URL('../../package.json', import.meta.url), 'utf8')).version
   if (values.version) {
-    const pkg = JSON.parse(await readFile(new URL('../package.json', import.meta.url), 'utf8'))
-    stdout.write(pkg.version + '\n')
+    stdout.write((await version()) + '\n')
     return 0
   }
   if (values.help || !command) {
     stdout.write(HELP.trimStart())
     return values.help ? 0 : 2
   }
-  if (!['build', 'full', 'scan', 'doctor'].includes(command)) {
+  if (!['build', 'full', 'scan', 'doctor', 'mcp'].includes(command)) {
     say(`blue-css: unknown command "${command}".\nRun \`blue-css --help\` for usage.`)
     return 2
   }
 
   if (command === 'doctor') return doctor(content, values, { cwd, stdout, say })
+  if (command === 'mcp') {
+    const { serve } = await import('../mcp/server.js')
+    await serve({ version: await version(), input: io.stdin ?? process.stdin, output: stdout })
+    return 0
+  }
 
   try {
     const config = await loadConfig({ cwd, file: values.config })

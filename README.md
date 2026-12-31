@@ -299,6 +299,19 @@ so the build-time scan could not see it. Ship the modules anyway with:
   rendering, but interaction-only markup still needs the `safelist`.
 - The doctor needs Playwright: `npm i -D playwright && npx playwright install chromium`.
 
+## AI agents
+
+A Claude Code plugin with five skills (`html`, `setup`, `build`, `check`, `migrate`) and an MCP server:
+
+```
+/plugin marketplace add razcue/blue-css
+/plugin install blue-css@blue-css
+```
+
+Any other client that starts local MCP servers can run `npx -y @razcue/blue-css mcp`. It serves the
+docs of that version and checks HTML, on your computer.
+[More in the docs](https://razcue.github.io/blue-css/en/integrations/ai-agents).
+
 ## Documentation site
 
 `docs/` is a [Docus](https://docus.dev) site (Nuxt Content + Nuxt UI):
@@ -336,15 +349,18 @@ packages/blue-css     the npm package, @razcue/blue-css
   src/vite            Vite plugin
   src/nuxt            Nuxt module
   src/preset-reka     reka-ui preset
+  src/mcp             MCP server: docs and HTML check
   playground/         a Nuxt app and every reka-ui primitive covered
+plugin/           Claude Code plugin: five skills and the MCP server
 docs/             Docus documentation site
 examples/         HTML recipes = docs = verification fixtures
 ```
 
 ## Releasing
 
-1. Set the new version in `packages/blue-css/package.json` and add a `## <version>` section to its
-   `CHANGELOG.md`. Merge to `master`.
+1. Set the new version in `packages/blue-css/package.json`, `plugin/.claude-plugin/plugin.json` and
+   `plugin/.mcp.json`, and add a `## <version>` section to the package's `CHANGELOG.md`. Merge to
+   `master`. `node scripts/release/check.mjs v<version>` finds a forgotten one.
 2. Tag that commit and push the tag:
 
    ```bash
@@ -352,7 +368,7 @@ examples/         HTML recipes = docs = verification fixtures
    ```
 
 The `release` workflow runs every check, publishes to npm and creates the GitHub release. If a
-check fails, or the tag does not match the version and changelog, nothing is published.
+check fails, or the tag does not match the versions and changelog, nothing is published.
 
 npm trusts the workflow directly, so no token is stored. The setting is on npmjs.com, in the
 package's **Settings → Trusted publisher**: GitHub Actions, `razcue/blue-css`, `release.yml`. It must

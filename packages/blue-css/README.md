@@ -38,6 +38,9 @@ npx blue-css build dist -o dist/blue.css --report
 
 Styles for [reka-ui](https://reka-ui.com) primitives: add `presets: ['@razcue/blue-css/preset-reka']`.
 
+**AI agents**: a [Claude Code plugin](https://razcue.github.io/blue-css/en/integrations/ai-agents), and
+`npx @razcue/blue-css mcp` for any other client: the docs and an HTML check, on your computer.
+
 Needs Node 22.12 or later. Vite, Nuxt and reka-ui are optional.
 
 [Documentation](https://razcue.github.io/blue-css/) ·

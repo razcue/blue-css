@@ -1,0 +1,17 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "blue-css",
+  "description": "Skills and docs for building with Blue CSS",
+  "owner": {
+    "name": "Rayko Azcue",
+    "url": "https://razcue.github.io/"
+  },
+  "plugins": [
+    {
+      "name": "blue-css",
+      "description": "Build pages with Blue CSS: semantic, accessible HTML without classes, project setup, page checks and migration, plus an MCP server with the docs.",
+      "source": "./plugin",
+      "category": "development"
+    }
+  ]
+}

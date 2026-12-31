@@ -69,6 +69,31 @@ describe('packed @razcue/blue-css', { concurrency: true, timeout: 300_000 }, () 
     assert.match(full, /field-sizing/)
   })
 
+  it('mcp.R1.S1 answers an MCP client from the installed package', async () => {
+    const app = await project('mcp', tarball, [`@modelcontextprotocol/sdk@${pkg.devDependencies['@modelcontextprotocol/sdk']}`], {
+      'client.mjs': `import { Client } from '@modelcontextprotocol/sdk/client/index.js'
+import { StdioClientTransport } from '@modelcontextprotocol/sdk/client/stdio.js'
+const client = new Client({ name: 'test', version: '1' })
+await client.connect(new StdioClientTransport({ command: 'npx', args: ['--no', '@razcue/blue-css', 'mcp'] }))
+const call = async (name, args = {}) => (await client.callTool({ name, arguments: args })).content[0].text
+console.log(JSON.stringify({
+  version: client.getServerVersion().version,
+  pages: await call('list-pages'),
+  forms: await call('get-page', { path: '/recipes/forms' }),
+  check: JSON.parse(await call('check-html', { html: '<img src="x.png">' })),
+}))
+await client.close()
+`,
+    })
+    const { stdout } = await exec(process.execPath, ['client.mjs'], { cwd: app.cwd, env })
+    const answer = JSON.parse(stdout)
+    assert.equal(answer.version, pkg.version)
+    assert.match(answer.pages, /\/integrations\/ai-agents/)
+    assert.match(answer.forms, /^# Forms/)
+    assert.equal(answer.check.problems.length, 1)
+    assert.equal((await app.run('blue-css', '--version')).stdout.trim(), pkg.version)
+  })
+
   it('package.R1.S1 package.R1.S3 builds a Vite app with the preset by name, and type-checks', async () => {
     const app = await project('vite-app', tarball, [...['vite', 'vue', '@vitejs/plugin-vue', 'reka-ui'].map(range), 'typescript@5', '@types/node@22'], {
       'index.html': '<div id="app"></div><script type="module" src="/main.js"></script>',

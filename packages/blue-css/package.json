@@ -1,6 +1,6 @@
 {
   "name": "@razcue/blue-css",
-  "version": "0.1.2",
+  "version": "0.2.0",
   "description": "Classless, semantic CSS for MVPs: write accessible HTML, ship only the styles your build output uses. Vite plugin, Nuxt module, CLI and reka-ui preset.",
   "type": "module",
   "license": "MIT",
@@ -66,12 +66,14 @@
     "access": "public"
   },
   "scripts": {
+    "pretest": "node ../../scripts/build-dist.mjs",
     "test": "node --test \"test/**/*.test.js\"",
     "prepack": "node ../../scripts/build-dist.mjs"
   },
   "dependencies": {
     "@nuxt/kit": "^4.6.4",
     "lightningcss": "^1.33.0",
+    "parse5": "^8.0.1",
     "tinyglobby": "^0.2.17"
   },
   "peerDependencies": {
@@ -91,6 +93,7 @@
     }
   },
   "devDependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3",
     "@vitejs/plugin-vue": "^6.0.10",
     "nuxt": "^4.6.4",
     "reka-ui": "^2.11.0",
