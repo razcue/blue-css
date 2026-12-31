@@ -54,7 +54,7 @@ If a supported framework is not installed, then the `@razcue/blue-css` package s
 - Then there is no missing-peer error and the stylesheet is written
 
 ### package.R4 — Published files
-The published archive shall contain only source, styles, types, README, changelog and license.
+The published archive shall contain only source, styles, types, the docs for the MCP server, README, changelog and license.
 
 #### package.R4.S1 — No tests or playgrounds @exception
 - Given the packed archive

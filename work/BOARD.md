@@ -8,4 +8,4 @@
 | [change 001-ci](changes/001-ci) — Continuous integration | done | 4/4 | — |
 | [change 002-package](changes/002-package) — One npm package: @razcue/blue-css | done | 7/7 | — |
 | [change 003-docs-i18n](changes/003-docs-i18n) — Docs in English and Spanish | done | 9/9 | — |
-| [change 004-plugin-mcp](changes/004-plugin-mcp) — Claude plugin and MCP server | in-progress | 6/7 | T7 after the release: install the plugin from GitHub, MCP server from npm, then merge the specs |
+| [change 004-plugin-mcp](changes/004-plugin-mcp) — Claude plugin and MCP server | done | 7/7 | — |

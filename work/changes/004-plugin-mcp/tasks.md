@@ -7,7 +7,8 @@
 - [x] T5 docs page in English and Spanish, READMEs, changelog, version 0.2.0
 - [x] T6 Claude sessions with the plugin, full checks, preflight
   - evidence: package tests 96 passed, packed package and plugin 13 passed, docs tests 14 passed, `verify` identical, docs build checked
-- [ ] T7 after the release: install the plugin from GitHub, MCP server from npm, then merge the specs
+- [x] T7 after the release: install the plugin from GitHub, MCP server from npm, then merge the specs
+  - evidence: 2026-12-31, plugin 0.2.0 installed from `razcue/blue-css`; its server, started by `npx` from npm, answered the official client and a Claude session; docs pages live
 
 ## Verification
 Claude sessions: Claude Code 2.1.358 with Opus 5.6, small projects outside the repository, the plugin loaded from this
@@ -26,7 +27,7 @@ folder and its server started from the repository, because 0.2.0 was not on npm 
 | mcp.R4.S1 | `packages/blue-css/test/mcp/server.test.js` | ✅ |
 | mcp.R4.S2 | `packages/blue-css/test/mcp/server.test.js` | ✅ |
 | package.R4.S1 | `scripts/release/package.test.mjs` | ✅ |
-| plugin.R1.S1 | marketplace added and plugin installed from this folder in an empty Claude configuration: five skills, one server; server connected in the sessions | ✅ |
+| plugin.R1.S1 | installed from GitHub in an empty Claude configuration: five skills; the server from npm connected in a session | ✅ |
 | plugin.R1.S2 | `scripts/plugin.test.mjs`; `claude plugin validate . --strict` passes | ✅ |
 | plugin.R2.S1 | `scripts/plugin.test.mjs` | ✅ |
 | plugin.R2.S2 | `scripts/plugin.test.mjs` | ✅ |

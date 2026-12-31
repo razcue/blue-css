@@ -1,6 +1,7 @@
 ---
 id: 004-plugin-mcp
-status: in-progress
+status: done
+merged: 2026-12-31
 ---
 
 # Claude plugin and MCP server
