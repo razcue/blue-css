@@ -19,6 +19,16 @@ export default defineNuxtConfig({
       { code: 'es', name: 'Español' },
     ],
   },
+  // Nuxt UI's default code colours are as low as 2.2:1 on the light background; these pass 4.5:1.
+  content: {
+    build: {
+      markdown: {
+        highlight: {
+          theme: { light: 'github-light-high-contrast', default: 'github-light-high-contrast', dark: 'github-dark-high-contrast' },
+        },
+      },
+    },
+  },
   // No paid AI assistant; the docs stay readable by agents through llms.txt.
   docus: { assistant: { enabled: false } },
   llms: {

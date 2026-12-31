@@ -5,6 +5,7 @@
 | Work | Status | Progress | Next |
 |---|---|---|---|
 | [feature 001-invalid-help-text](features/001-invalid-help-text.md) — Help text of an invalid field is red | done | 2/2 | — |
+| [feature 002-family-look](features/002-family-look.md) — Docs: same icon, colors and language button as agent-kit and the portfolio | done | 3/3 | — |
 | [change 001-ci](changes/001-ci) — Continuous integration | done | 4/4 | — |
 | [change 002-package](changes/002-package) — One npm package: @razcue/blue-css | done | 7/7 | — |
 | [change 003-docs-i18n](changes/003-docs-i18n) — Docs in English and Spanish | done | 9/9 | — |

@@ -68,15 +68,15 @@ onMounted(() => {
 
 <template>
   <div ref="root" class="hero-demo not-prose grid w-full grid-cols-12 text-left" :class="{ armed, playing }">
-    <div class="code col-start-1 col-end-13 row-start-1 self-start overflow-hidden rounded-xl sm:col-end-11 border border-default bg-[#0a1628] shadow-xl shadow-black/10 ring-1 ring-black/5 dark:shadow-black/40">
+    <div class="code col-start-1 col-end-13 row-start-1 self-start overflow-hidden rounded-xl sm:col-end-11 border border-default bg-[#0a192f] shadow-xl shadow-black/10 ring-1 ring-black/5 dark:shadow-black/40">
       <div class="flex items-center gap-2 border-b border-white/10 px-4 py-2.5">
         <span class="size-3 rounded-full bg-[#ff5f57]" />
         <span class="size-3 rounded-full bg-[#febc2e]" />
         <span class="size-3 rounded-full bg-[#28c840]" />
-        <span class="ml-2 truncate font-mono text-xs text-[#8b9bbd]">{{ props.title }}</span>
-        <span class="ml-auto rounded bg-white/5 px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-wide text-[#8b9bbd]">{{ text.classes }}</span>
+        <span class="ml-2 truncate font-mono text-xs text-[#8892b0]">{{ props.title }}</span>
+        <span class="ml-auto rounded bg-white/5 px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-wide text-[#8892b0]">{{ text.classes }}</span>
       </div>
-      <pre class="overflow-x-auto px-4 py-4 font-mono text-[12.5px] leading-relaxed text-[#cdd9f2]"><code><span
+      <pre class="overflow-x-auto px-4 py-4 font-mono text-[12.5px] leading-relaxed text-[#ccd6f6]"><code><span
         v-for="(line, i) in lines"
         :key="i"
         class="line"
@@ -101,9 +101,9 @@ onMounted(() => {
 
 <style scoped>
 .hero-demo :deep(.t-tag) { color: #7dd3fc; }
-.hero-demo :deep(.t-attr) { color: #93c5fd; }
-.hero-demo :deep(.t-val) { color: #a7f3d0; }
-.hero-demo :deep(.t-punct) { color: #5c6d90; }
+.hero-demo :deep(.t-attr) { color: #a8b2d1; }
+.hero-demo :deep(.t-val) { color: #64ffda; }
+.hero-demo :deep(.t-punct) { color: #8290b0; }
 
 .armed .line { opacity: 0; }
 .armed.playing .line { animation: reveal 0.3s ease-out var(--d) forwards; }

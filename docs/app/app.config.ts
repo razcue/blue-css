@@ -7,9 +7,10 @@ export default defineAppConfig({
     branch: 'master',
     rootDir: 'docs',
   },
+  // Colours come from app/app.css (the palette of https://razcue.github.io); slate neutrals match its text.
   ui: {
     colors: {
-      primary: 'blue',
+      primary: 'sky',
       neutral: 'slate',
     },
   },

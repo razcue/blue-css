@@ -1,24 +1,25 @@
 /*
- * The razcue.github.io family look (slate light, navy dark), with Blue's blue
- * as the accent instead of sky/mint. Mapped onto Nuxt UI's tokens.
+ * Theme of https://razcue.github.io (src/styles/global.css), mapped onto Nuxt UI's tokens.
+ * Light: white / slate surfaces, sky accent. Dark: navy surfaces, mint accent.
  */
 :root {
-  --bz-bg: #ffffff;
-  --bz-surface: #f8fafc;
-  --bz-text: #1e293b;
-  --bz-text-secondary: #64748b;
-  --bz-accent: #2563eb;
+  --rz-bg: #ffffff;
+  --rz-surface: #f8fafc;
+  --rz-text: #1e293b;
+  --rz-text-secondary: #526075;
+  /* The portfolio's sky, two steps darker: its #0ea5e9 is only 2.8:1 on white, and text needs 4.5:1. */
+  --rz-accent: #0369a1;
 
-  --ui-primary: var(--bz-accent);
-  --ui-bg: var(--bz-bg);
-  --ui-bg-muted: var(--bz-surface);
-  --ui-bg-elevated: var(--bz-surface);
+  --ui-primary: var(--rz-accent);
+  --ui-bg: var(--rz-bg);
+  --ui-bg-muted: var(--rz-surface);
+  --ui-bg-elevated: var(--rz-surface);
   --ui-bg-accented: #eef2f7;
-  --ui-text-highlighted: var(--bz-text);
-  --ui-text: var(--bz-text);
+  --ui-text-highlighted: var(--rz-text);
+  --ui-text: var(--rz-text);
   --ui-text-toned: #334155;
-  --ui-text-muted: var(--bz-text-secondary);
-  --ui-text-dimmed: #94a3b8;
+  --ui-text-muted: var(--rz-text-secondary);
+  --ui-text-dimmed: #64748b;
   --ui-text-inverted: #ffffff;
   --ui-border: #e2e8f0;
   --ui-border-muted: #eef2f7;
@@ -26,29 +27,38 @@
 }
 
 .dark {
-  --bz-bg: #0a1628;
-  --bz-surface: #111f3a;
-  --bz-text: #e6efff;
-  --bz-text-secondary: #8b9bbd;
-  --bz-accent: #60a5fa;
+  --rz-bg: #0a192f;
+  --rz-surface: #112240;
+  --rz-text: #e6f1ff;
+  --rz-text-secondary: #8892b0;
+  --rz-accent: #64ffda;
 
-  --ui-primary: var(--bz-accent);
-  --ui-bg: var(--bz-bg);
-  --ui-bg-muted: var(--bz-surface);
-  --ui-bg-elevated: var(--bz-surface);
-  --ui-bg-accented: #1b2f55;
-  --ui-text-highlighted: var(--bz-text);
-  --ui-text: #cdd9f2;
-  --ui-text-toned: #a9b7d6;
-  --ui-text-muted: var(--bz-text-secondary);
-  --ui-text-dimmed: #5c6d90;
-  --ui-text-inverted: #0a1628;
-  --ui-border: #1b2f55;
-  --ui-border-muted: #152645;
-  --ui-border-accented: #2a4675;
+  --ui-primary: var(--rz-accent);
+  --ui-bg: var(--rz-bg);
+  --ui-bg-muted: var(--rz-surface);
+  --ui-bg-elevated: var(--rz-surface);
+  --ui-bg-accented: #1d3461;
+  --ui-text-highlighted: var(--rz-text);
+  --ui-text: #ccd6f6;
+  --ui-text-toned: #a8b2d1;
+  --ui-text-muted: var(--rz-text-secondary);
+  --ui-text-dimmed: #8290b0;
+  /* Text on the mint accent (solid buttons) stays navy for contrast. */
+  --ui-text-inverted: #0a192f;
+  --ui-border: #1d3461;
+  --ui-border-muted: #172a4d;
+  --ui-border-accented: #2a4677;
 }
 
+/* Code blocks and inline code on the site's surface colour. */
 .dark .shiki,
 .dark pre {
-  background-color: var(--bz-surface);
+  background-color: var(--rz-surface);
+}
+
+/* Below 360px the header has no room for the title, its author and every button: GitHub is also linked in the page. */
+@media (max-width: 359px) {
+  header a[aria-label='GitHub'] {
+    display: none;
+  }
 }
