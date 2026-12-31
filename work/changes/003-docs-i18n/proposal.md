@@ -1,6 +1,7 @@
 ---
 id: 003-docs-i18n
-status: in-progress
+status: done
+merged: 2026-12-31
 ---
 
 # Docs in English and Spanish
@@ -25,6 +26,7 @@ language setup as the owner's agent-kit docs.
 for several languages. The npm package does not change, so there is no release.
 
 Added on request, 2026-12-30: Umami page views (docs.R8) and link previews that work (docs.R9).
+Umami was removed the same day: the owner keeps it on the portfolio only.
 
 ## Capabilities
 - `docs` — new: what the documentation site offers its readers.

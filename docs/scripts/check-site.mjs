@@ -43,8 +43,6 @@ for (const locale of ['en', 'es']) {
     if (tags(html, 'html')[0]?.lang !== locale) problems.push(`docs.R1.S1 ${page}: <html lang> is not ${locale}`)
 
     checkPreview(page, html)
-    const trackers = tags(html, 'script').filter((s) => s.src === 'https://cloud.umami.is/script.js' && s['data-website-id'] && s['data-domains'])
-    if (trackers.length !== 1) problems.push(`docs.R8.S1 ${page}: ${trackers.length} analytics scripts`)
 
     const links = tags(html, 'link')
     const canonical = links.filter((l) => l.rel === 'canonical').map((l) => l.href)
@@ -89,5 +87,5 @@ for (const url of llms) {
   else if (url.startsWith(origin) && !existsSync(join(out, url.slice(site.length)))) problems.push(`docs.R7.S1 llms.txt: ${url} was not built`)
 }
 
-console.log(problems.length ? problems.join('\n') : `check-site: ${paths.length} pages in each language, links, previews, analytics, search engine tags and llms.txt are right`)
+console.log(problems.length ? problems.join('\n') : `check-site: ${paths.length} pages in each language, links, previews, search engine tags and llms.txt are right`)
 process.exitCode = problems.length ? 1 : 0

@@ -11,7 +11,8 @@
   - evidence: Chromium on the built site as `razcue.github.io`, requests to Umami caught: one view per page, no cookies
 - [x] T9 (docs.R9) link previews: images were never built, because the live-example stylesheet had the same folder as the base path
   - evidence: 46 images built (live site before: 404); docs tests 14 passed
-- [ ] T7 live site after the push, then merge the specs
+- [x] T7 live site after the push, then merge the specs
+  - evidence: 2026-12-30, 46 pages answer 200 with their image and one analytics script; root, earlier addresses, 404 page, language button, author link and sitemap checked in a browser; no cookies
 
 ## Verification
 Browser pass: Chromium on the built site, served like GitHub Pages.

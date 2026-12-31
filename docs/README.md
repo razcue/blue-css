@@ -98,7 +98,7 @@ push replaces any run still waiting behind it.
      visitor's language, and a redirect to `/en/…` from each address without
      a language.
    - **`scripts/check-site.mjs`** checks the result: every page in both
-     languages, links, link previews, analytics, search engine tags, sitemap and `llms.txt`.
+     languages, links, link previews, search engine tags, sitemap and `llms.txt`.
 4. Uploads `docs/.output/public` and deploys it.
 
 If any step fails, nothing is published and the live site stays as it was.

@@ -8,19 +8,6 @@ export default defineNuxtConfig({
     name: 'Blue CSS',
     url: process.env.NUXT_SITE_URL || 'https://razcue.github.io',
   },
-  // Umami page views: no cookies. In the production build, and only on the published domain.
-  $production: {
-    app: {
-      head: {
-        script: [{
-          'src': 'https://cloud.umami.is/script.js',
-          'defer': true,
-          'data-website-id': '674a5804-63d4-4621-95da-3788bc2d9555',
-          'data-domains': 'razcue.github.io',
-        }],
-      },
-    },
-  },
   i18n: {
     // hreflang links: origin plus base path.
     baseUrl: (process.env.NUXT_SITE_URL || 'https://razcue.github.io') + (process.env.NUXT_APP_BASE_URL || '/').replace(/\/$/, ''),
